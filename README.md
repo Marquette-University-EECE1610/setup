@@ -2,7 +2,8 @@
 
 This setup gives you a Python development container for one assignment at a
 time. You keep your assignment files on your computer. The container supplies
-Python and its associated development tools. You do not need to install Python on your computer.
+Python and its associated development tools. You do not need to install Python
+on your computer.
 
 You do the one-time setup once. Then, for each homework assignment and for the
 course project, you run one command in the assignment folder and open that
@@ -10,14 +11,13 @@ folder in VS Code.
 
 ## What you need
 
-You need a computer running Windows 11 with windows subsystem for linux (WSL) or macOS, Docker Desktop,
-VS Code and Git. You also need an internet connection for the first image
-download.
+You need a computer running Windows 11 with Windows Subsystem for Linux (WSL2)
+or macOS, Docker Desktop, VS Code and Git. You also need an internet
+connection for the first image download.
 
-Additionally, you need a GitHub account to use GitHub Copilot and an OpenCode Go subscription. See the
-[GitHub Copilot](https://docs.github.com/en/copilot/getting-started-with-github-copilot/getting-started-with-github-copilot-in-visual-studio-code) and
-[OpenCode Go](https://opencode.ai/docs/console/go/) pages for details.
-
+Additionally, you need a GitHub account to use GitHub Copilot and an OpenCode
+Go subscription. See the [GitHub Copilot](https://docs.github.com/en/copilot/getting-started-with-github-copilot/getting-started-with-github-copilot-in-visual-studio-code)
+and [OpenCode Go](https://opencode.ai/docs/console/go/) pages for details.
 
 ## One-time setup: Windows 11 with WSL2
 
@@ -54,7 +54,7 @@ Open it from the Start menu or run `wsl` in PowerShell.
 
 Check that you are in Linux:
 
-```Ubuntu terminal
+```bash
 uname -a
 ```
 
@@ -84,7 +84,7 @@ Official instructions: [Docker Desktop WSL 2 backend](https://docs.docker.com/de
 
 Check Docker from the **Ubuntu terminal**:
 
-```Ubuntu terminal
+```bash
 docker version
 ```
 
@@ -110,7 +110,7 @@ command in Ubuntu.
 
 Check that VS Code is installed. Run this in the **Ubuntu terminal**:
 
-```Ubuntu terminal
+```bash
 code --version
 ```
 
@@ -124,7 +124,7 @@ the `code` command.
 Git clones the `setup` folder and can track your assignment files. Ubuntu
 normally includes Git. Check it in the **Ubuntu terminal**:
 
-```Ubuntu terminal
+```bash
 git --version
 ```
 
@@ -133,9 +133,9 @@ terminal. Official Git downloads: [Git downloads](https://git-scm.com/downloads)
 
 ### 5. Check Bash
 
-The setup command is a Bash script. 
+The setup command is a Bash script. Check Bash in the **Ubuntu terminal**:
 
-```Ubuntu terminal
+```bash
 bash --version
 ```
 
@@ -160,7 +160,7 @@ Official installers and instructions: [Install Docker Desktop on Mac](https://do
 
 Check Docker in **Terminal**:
 
-```Terminal
+```bash
 docker version
 ```
 
@@ -176,7 +176,7 @@ Install the [Dev Containers extension](https://marketplace.visualstudio.com/item
 
 Check that VS Code is installed. In **Terminal**, run:
 
-```Terminal
+```bash
 code --version
 ```
 
@@ -188,7 +188,7 @@ If the command is not found, open VS Code, press `Command+Shift+P`, run
 Git clones the `setup` folder and can track your assignment files. Check it in
 **Terminal**:
 
-```Terminal
+```bash
 git --version
 ```
 
@@ -199,7 +199,7 @@ install Git from [Git downloads](https://git-scm.com/download/mac).
 
 The setup command is a Bash script. Check Bash in **Terminal**:
 
-```Terminal
+```bash
 /bin/bash --version
 ```
 
@@ -354,7 +354,7 @@ The `genai` command controls both tools together.
 
 ### Check the current state
 
-```VS Code Terminal
+```bash
 genai status
 ```
 
@@ -364,7 +364,7 @@ running.
 
 ### Turn generative AI on
 
-```VS Code Terminal
+```bash
 genai on
 ```
 
@@ -386,7 +386,7 @@ To sign in to Copilot:
 
 To sign in to OpenCode:
 
-```VS Code Terminal
+```bash
 opencode auth login opencode
 ```
 
@@ -426,7 +426,7 @@ course `opencode` command, so the `genai` switch also controls the chat panel.
 
 ### Turn generative AI off
 
-```VS Code Terminal
+```bash
 genai off
 ```
 
