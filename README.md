@@ -345,7 +345,7 @@ is deliberate. You decide whether to use it for each session.
 
 The course supplies two AI tools:
 
-- **GitHub Copilot** in VS Code and on the command line.
+- **GitHub Copilot** in VS Code, which provides inline code.
 - **OpenCode** in VS Code and on the command line. In VS Code, the official
   OpenCode extension opens a split terminal, and the Varro extension opens a
   chat panel in the right-hand **Secondary Side Bar**.
@@ -375,14 +375,10 @@ If OpenCode is not connected, the command offers to start the OpenCode sign-in
 flow. You can complete the sign-in or skip it and sign in later. Skipping does
 not turn Copilot off.
 
-To sign in to Copilot:
-
-- In VS Code, open **Copilot Chat** and follow the GitHub sign-in prompt. You
-  need an eligible GitHub account. See
-  [GitHub Copilot in VS Code](https://code.visualstudio.com/docs/setup/copilot).
-- On the command line, run `copilot login` and follow the device sign-in
-  prompt, then run `copilot`. See
-  [Install the Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli).
+To sign in to Copilot for editor completions, open VS Code and follow the
+GitHub sign-in prompt when Copilot asks you to sign in. You need an eligible
+GitHub account (Use or create one with your MU email.). See
+[GitHub Copilot in VS Code](https://code.visualstudio.com/docs/setup/copilot).
 
 To sign in to OpenCode:
 
@@ -430,9 +426,10 @@ course `opencode` command, so the `genai` switch also controls the chat panel.
 genai off
 ```
 
-This blocks new Copilot and OpenCode launches, turns off the VS Code AI
-features, stops the OpenCode server that Varro uses, and stops the course AI
-sessions that are still running. Other Python development tools continue to work. 
+This blocks Copilot suggestions and new OpenCode launches, turns off the VS
+Code AI features, stops the OpenCode server that Varro uses, and stops the
+course AI sessions that are still running. Other Python development tools
+continue to work. 
 
 
 ## Troubleshooting
@@ -518,8 +515,8 @@ git clone https://github.com/Marquette-University-EECE1610/setup.git ~/eece1610-
 
 # For each assignment
 cd ~/eece1610-setup
-./setup.sh ~/EECE1610/"Homework 1"
-code ~/EECE1610/"Homework 1"
+./setup.sh ~/EECE1610/"Homework1"
+code ~/EECE1610/"Homework1"
 
 # Inside the container terminal
 genai status
