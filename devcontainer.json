@@ -1,6 +1,6 @@
 {
   "name": "EECE 1610",
-  "image": "ghcr.io/marquette-university-eece1610/student-setup@sha256:f983dfd01d5f6d19f95b5e72b112e5da9efc9566706ce821347148559ff4a60e",
+  "image": "ghcr.io/marquette-university-eece1610/student-setup@sha256:8d0f517a4422aa598cb076aa0e6328119e19ac204b00390e7e6765b64b86df08",
   "remoteUser": "vscode",
   "overrideCommand": false,
   "updateRemoteUserUID": false,
