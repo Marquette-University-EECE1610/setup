@@ -1,9 +1,12 @@
 {
   "name": "EECE 1610",
-  "image": "ghcr.io/marquette-university-eece1610/student-setup@sha256:ef03c2c2904b6f6bcccd3056a2f0ee2ff07c05a7ed123aa1dffd9dc72b5b5ac7",
+  "image": "ghcr.io/marquette-university-eece1610/student-setup@sha256:5153dd7ce5ab995caf2945b266ece5679a458d83a598935a229af9fdb7243467",
   "remoteUser": "vscode",
   "overrideCommand": false,
   "updateRemoteUserUID": false,
+  "mounts": [
+    "source=eece1610-opencode-${devcontainerId},target=/home/vscode/.local/share/opencode,type=volume"
+  ],
   "runArgs": [
     "--tmpfs",
     "/run/student-genai:rw,mode=1777"

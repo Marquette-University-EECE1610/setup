@@ -421,6 +421,13 @@ Varro is a community extension that connects to the same OpenCode account,
 sessions and course default model. It starts an OpenCode server through the
 course `opencode` command, so the `genai` switch also controls the chat panel.
 
+Varro and OpenCode keep their chat history and OpenCode sign-in in a Docker
+volume for each assignment. Rebuilding the container with a newer course image
+keeps them. Another assignment has its own volume and cannot see this
+assignment's history. Removing an assignment folder leaves the volume behind;
+list these volumes with `docker volume ls --filter name=eece1610-opencode` and
+remove an unused one with `docker volume rm <name>`.
+
 ### Turn generative AI off
 
 ```bash
@@ -503,6 +510,15 @@ opencode in new tab** from the Command Palette to start a new session.
 ### OpenCode says the model is unavailable
 
 Check that your OpenCode Go subscription is active. 
+
+### Varro shows `404 Session not found`
+
+Varro is trying to reopen a chat that is not in this assignment's OpenCode
+history, so Retry sends the same request again. Start a new chat in the Varro
+panel. Chat history lives in a Docker volume for each assignment when the
+assignment's `.devcontainer` configuration comes from the current course
+setup. If you configured this assignment with an earlier course setup, delete
+its `.devcontainer` folder and run the setup command again to add the volume.
 
 ### Generative AI turns itself off after a restart
 
