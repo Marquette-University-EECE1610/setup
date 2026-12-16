@@ -1,19 +1,16 @@
 # EECE 1610 setup
 
-This setup gives you a Python development container for one assignment at a
-time. You keep your assignment files on your computer. The container supplies
+This setup gives you a Python development container for your assignments. You keep your assignment files on your computer. The container supplies
 Python and its associated development tools. You do not need to install Python
 on your computer.
 
-You do the one-time setup once. Then, for each homework assignment and for the
-course project, you run one command in the assignment folder and open that
+You do the setup once. Then, for each homework assignment, you run one command in the assignment folder and open that
 folder in VS Code.
 
 ## What you need
 
 You need a computer running Windows 11 with Windows Subsystem for Linux (WSL2)
-or macOS, Docker Desktop, VS Code and Git. You also need an internet
-connection for the first image download.
+or macOS, Docker Desktop, VS Code and Git.
 
 Additionally, you need a GitHub account to use GitHub Copilot and an OpenCode
 Go subscription. See the [GitHub Copilot](https://docs.github.com/en/copilot/getting-started-with-github-copilot/getting-started-with-github-copilot-in-visual-studio-code)
