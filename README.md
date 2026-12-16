@@ -369,11 +369,12 @@ genai on
 ```
 
 This enables Copilot and OpenCode in the current container. The change applies
-to VS Code, to terminals that are already open, and to new terminals.
+to VS Code, to terminals that are already open, and to new terminals. VS Code
+reloads its window automatically when the switch finishes.
 
-If OpenCode is not connected, the command offers to start the OpenCode sign-in
-flow. You can complete the sign-in or skip it and sign in later. Skipping does
-not turn Copilot off.
+If OpenCode is not connected, the command tells you to run `opencode auth login
+opencode` to sign in. It does not prompt you or sign in for you. Being
+disconnected does not turn Copilot off.
 
 To sign in to Copilot for editor completions, open VS Code and follow the
 GitHub sign-in prompt when Copilot asks you to sign in. You need an eligible
@@ -429,7 +430,8 @@ genai off
 This blocks Copilot suggestions and new OpenCode launches, turns off the VS
 Code AI features, stops the OpenCode server that Varro uses, and stops the
 course AI sessions that are still running. Other Python development tools
-continue to work. 
+continue to work. VS Code reloads its window automatically when the switch
+finishes.
 
 
 ## Troubleshooting
