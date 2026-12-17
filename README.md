@@ -160,17 +160,6 @@ git --version
 If Git is missing, run `xcode-select --install` and follow the prompt, or
 install Git from [Git downloads](https://git-scm.com/download/mac).
 
-### 4. Check Bash
-
-The setup command is a Bash script. Check Bash in **Terminal**:
-
-```bash
-/bin/bash --version
-```
-
-macOS includes Bash. The script supports the version that ships with macOS. You
-do not need to install a newer Bash.
-
 ## One-time setup: clone the setup folder
 
 Clone the course setup repository once. Use the **Ubuntu terminal** on Windows
@@ -200,14 +189,10 @@ guide shows `./setup.sh`.
 
 ## Configure an assignment
 
-You need one existing folder for each homework assignment and one for the
-course project. The setup command adds a `.devcontainer` folder to that
-assignment folder. It does not create, clone or change assignment repositories,
-and it does not change your assignment files.
+You need one existing folder for each homework assignment. The setup command adds a `.devcontainer` folder to that
+assignment folder.
 
-Keep assignment folders in your Linux home on Windows (`/home/<you>/...`) or
-your home folder on macOS. This avoids slow file access and permission problems
-on the Windows drive.
+Keep assignment folders in your Linux home on Windows (`/home/<you>/...`) or your home folder on macOS. This avoids slow file access and permission problems on the Windows drive.
 
 ### 1. Create or find the assignment folder
 
@@ -215,11 +200,10 @@ For example, create a folder for Homework 1 in the **Ubuntu terminal** or
 **Terminal**:
 
 ```bash
-mkdir -p ~/EECE1610/"Homework 1"
+mkdir -p ~/EECE1610/"homework01"
 ```
 
-Put your assignment files in that folder. If your instructor gives you a
-folder, use that folder instead.
+Put your assignment files in that folder.
 
 ### 2. Run the setup command
 
@@ -233,43 +217,26 @@ Run the command with the assignment folder. Quote the path when it contains
 spaces:
 
 ```bash
-./setup.sh ~/EECE1610/"Homework 1"
+./setup.sh ~/EECE1610/"homework01"
 ```
 
-You can also use a relative path:
+The command checks the assignment folder, checks Docker, and downloads the course image if it is not already on your computer. The first download can take several minutes. Later assignments reuse the same image.
 
-```bash
-cd ~/eece1610-setup
-./setup.sh "../EECE1610/Homework 1"
-```
+When setup finishes, it prints the folder to open and the VS Code action to choose. It creates  `.devcontainer/devcontainer.json`.
 
-The command checks the assignment folder, checks Docker, and downloads the
-course image if it is not already on your computer. The first download can take
-several minutes. Later assignments reuse the same image.
+The command never overwrites an existing configuration. If the folder already has a different `.devcontainer` configuration, setup stops and explains the conflict. Do not delete your work to make the message go away.
 
-When setup finishes, it prints the folder to open and the VS Code action to
-choose. It creates only `.devcontainer/devcontainer.json`.
-
-The command never overwrites an existing configuration. If the folder already
-has a different `.devcontainer` configuration, setup stops and explains the
-conflict. Do not delete your work to make the message go away.
-
-### 3. Repeat for the project and later homework
+### 3. Repeat for later homework
 
 Run the same command with each folder using **Terminal** on macOS or the **Ubuntu terminal** on Windows. For example:
 
 ```bash
 cd ~/eece1610-setup
-./setup.sh ~/EECE1610/"Homework 2"
-./setup.sh ~/EECE1610/Project
+./setup.sh ~/EECE1610/"homework02"
+./setup.sh ~/EECE1610/project_phase1
 ```
 
-You can run setup again on a folder that is already configured. It reports that
-the folder is already configured and leaves the file unchanged.
-
-The setup command does not use Git. If you keep an assignment in Git, commit
-the `.devcontainer` folder like any other file if you want to share the setup
-with a teammate or another computer.
+The setup command does not use Git. If you keep an assignment in Git, commit the `.devcontainer` folder like any other file if you want to share the setup with a teammate or another computer.
 
 ## Open the assignment in the container
 
@@ -278,54 +245,39 @@ with a teammate or another computer.
 In the **Ubuntu terminal** on Windows or **Terminal** on macOS, run:
 
 ```bash
-code ~/EECE1610/"Homework 1"
+code ~/EECE1610/"homework01"
 ```
 
-You can also choose **File > Open Folder** in VS Code and select the assignment
-folder.
+You can also choose **File > Open Folder** in VS Code and select the assignment folder.
 
 ### 2. Reopen in the container
 
-VS Code detects the `.devcontainer/devcontainer.json` file. Choose the
-notification **Reopen in Container**. If the notification is gone, press
-`F1` or `Ctrl+Shift+P` (`Command+Shift+P` on macOS), type
-**Dev Containers: Reopen in Container**, and choose it.
+If VS Code detects the `.devcontainer/devcontainer.json` file. Choose the notification **Reopen in Container**. If the notification doesn't appear or is gone, enter `Ctrl+Shift+P` (`Command+Shift+P` on macOS), type **Dev Containers: Reopen in Container**, and choose it.
 
-The first connection downloads any missing image layers and installs the
-Python development tools. This can take a few minutes. Later connections are faster.
+The first connection downloads any missing image layers and installs the Python development tools. This can take a few minutes. Later connections are faster.
 
-When VS Code finishes, the bottom-left corner shows the container name. The
-terminal opens at the root of the assignment folder. Check it:
-
-```bash
-pwd
-```
-
-The path is under `/workspaces` and ends with the assignment folder name.
+When VS Code finishes, the bottom-left corner shows the container name.
 
 ## Generative AI 
 
-Generative AI is off whenever the container starts, restarts or rebuilds. This
-is deliberate. You decide whether to use it for each session.
+Generative AI is off whenever the container starts, restarts or rebuilds. This is deliberate. You decide whether to use it for each session.
 
 The course supplies two AI tools:
 
-- **GitHub Copilot** in VS Code, which provides inline code.
-- **OpenCode** in VS Code and on the command line. In VS Code, the official
-  OpenCode extension opens a split terminal, and the Varro extension opens a
-  chat panel in the right-hand **Secondary Side Bar**.
+- **GitHub Copilot**, which provides inline code help.
+- **OpenCode**, which is accessed through a chat panel in the right-hand **Secondary Side Bar**.
 
 The `genai` command controls both tools together.
 
-### Check the current state
+### Check the current state in the **VS Code terminal**.
+
+Enter `Ctrl+Shift+`\` (`Command+Shift+`\` on macOS) to open the **VS Code terminal**.
 
 ```bash
 genai status
 ```
 
-The command reports `GenAI is on.` or `GenAI is off.` It also warns if the VS
-Code setting and the terminal switch disagree, or if an old session is still
-running.
+The command reports `GenAI is on.` or `GenAI is off.`.
 
 ### Turn generative AI on
 
@@ -333,18 +285,12 @@ running.
 genai on
 ```
 
-This enables Copilot and OpenCode in the current container. The change applies
-to VS Code, to terminals that are already open, and to new terminals. VS Code
-reloads its window automatically when the switch finishes.
+This enables OpenCode in the current container. The change applies to VS Code, to terminals that are already open, and to new terminals. VS Code reloads its window automatically when the switch finishes.
 
 If OpenCode is not connected, the command tells you to run `opencode auth login
-opencode` to sign in. It does not prompt you or sign in for you. Being
-disconnected does not turn Copilot off.
+opencode` to sign in. It does not prompt you or sign in for you. Being disconnected does not turn Copilot off.
 
-To sign in to Copilot for editor completions, open VS Code and follow the
-GitHub sign-in prompt when Copilot asks you to sign in. You need an eligible
-GitHub account (Use or create one with your MU email.). See
-[GitHub Copilot in VS Code](https://code.visualstudio.com/docs/setup/copilot).
+To sign in to Copilot for editor completions, open VS Code and follow the GitHub sign-in prompt when Copilot asks you to sign in.
 
 To sign in to OpenCode:
 
@@ -352,46 +298,21 @@ To sign in to OpenCode:
 opencode auth login opencode
 ```
 
-or run `opencode`, then use `/connect` inside the OpenCode interface.
-
 OpenCode Go requires an active subscription. Purchase the $10/month subscription. See
-[OpenCode Go](https://opencode.ai/docs/console/go/) and
-[OpenCode providers](https://opencode.ai/docs/providers/). Use the **DeepSeek V4.1 Flash model!** It provides enough tokens to last the whole month. If you use a different model, you can quickly burn through all your tokens.
+[OpenCode Go](https://opencode.ai/docs/console/go/) and [OpenCode providers](https://opencode.ai/docs/providers/). Use the **DeepSeek V4.1 Flash model!** It provides enough tokens to last the whole month. If you use a different model, you can quickly burn through all your tokens.
 
-New OpenCode sessions use DeepSeek V4.1 Flash through your OpenCode Go
-subscription:
+New OpenCode sessions use DeepSeek V4.1 Flash through your OpenCode Go subscription:
 
 ```text
 opencode-go/deepseek-v4.1-flash
 ```
 
-
 ### OpenCode in VS Code
 
-With GenAI on, you can use OpenCode in a VS Code split terminal or in a
-right-hand chat panel.
+With GenAI on, you can use OpenCode in a right-hand chat panel.
 
-- **Split terminal.** The official OpenCode extension (`sst-dev.opencode`) opens
-  a terminal beside the editor and starts `opencode`. Press `Ctrl+Esc`
-  (`Cmd+Esc` on macOS) or run **Open opencode** from the Command Palette. To
-  start a fresh terminal when the existing OpenCode terminal is still open,
-  press `Ctrl+Shift+Esc` (`Cmd+Shift+Esc` on macOS) or run **Open opencode in
-  new tab**.
 - **Chat panel.** The Varro extension (`koltyakov.varro`) provides an OpenCode
-  chat panel in the right-hand Secondary Side Bar. Open the Secondary Side Bar
-  with **View > Appearance > Secondary Side Bar**, select **Varro**, and start
-  a session. You can also run **Varro: Focus Chat** from the Command Palette.
-
-Varro is a community extension that connects to the same OpenCode account,
-sessions and course default model. It starts an OpenCode server through the
-course `opencode` command, so the `genai` switch also controls the chat panel.
-
-Varro and OpenCode keep their chat history and OpenCode sign-in in a Docker
-volume for each assignment. Rebuilding the container with a newer course image
-keeps them. Another assignment has its own volume and cannot see this
-assignment's history. Removing an assignment folder leaves the volume behind;
-list these volumes with `docker volume ls --filter name=eece1610-opencode` and
-remove an unused one with `docker volume rm <name>`.
+  chat panel in the right-hand Secondary Side Bar. 
 
 ### Turn generative AI off
 
@@ -399,110 +320,4 @@ remove an unused one with `docker volume rm <name>`.
 genai off
 ```
 
-This blocks Copilot suggestions and new OpenCode launches, turns off the VS
-Code AI features, stops the OpenCode server that Varro uses, and stops the
-course AI sessions that are still running. Other Python development tools
-continue to work. VS Code reloads its window automatically when the switch
-finishes.
-
-
-## Troubleshooting
-
-### `docker version` shows no Server section
-
-Start Docker Desktop and wait until the engine is running.
-
-On Windows, open Docker Desktop, choose **Settings > Resources > WSL
-integration**, and turn on the switch for Ubuntu. Choose **Apply & restart**.
-Run `docker version` in the **Ubuntu terminal** again.
-
-On macOS, open Docker Desktop and wait for the whale icon to stop animating.
-Run `docker version` in **Terminal** again.
-
-### The setup command says Docker is not available
-
-The script cannot find the `docker` command in the terminal that runs setup.
-Use the **Ubuntu terminal** on Windows or **Terminal** on macOS. If Docker
-Desktop is installed, start it and check `docker version` first.
-
-### The setup command says the assignment folder was not found
-
-Check the path and quote it if it contains spaces in **Terminal** or the **Ubuntu terminal**. For example:
-
-```bash
-./setup.sh ~/EECE1610/"Homework 1"
-```
-
-The folder must already exist. The setup command does not create assignment
-folders.
-
-### The image download fails
-
-Check your internet connection and that Docker Desktop is running. Run the same
-setup command again. The command leaves the assignment unchanged when the
-download fails.
-
-You do not need to log in to a registry. The course image is public.
-
-### The folder already has a different `.devcontainer` configuration
-
-The setup command does not overwrite another configuration. Keep your files. Do not delete the
-assignment folder.
-
-If the existing configuration is the course configuration and is identical,
-setup reports that the folder is already configured and exits successfully.
-
-### VS Code does not offer Reopen in Container
-
-Install the **Dev Containers** extension. On Windows, also install the **WSL**
-extension. Open the assignment **folder**, not just a single file. Then run
-**Dev Containers: Reopen in Container** from the Command Palette.
-
-### `python --version` does not report Python 3.15
-
-The VS Code window is not running in the container. Check the bottom-left
-corner. If it does not say the container name, run **Dev Containers: Reopen in
-Container** again.
-
-
-### The OpenCode split terminal says the course GenAI tools are off
-
-Run `genai on` in the container terminal. The OpenCode extension focuses an
-existing terminal named `opencode`; if that terminal already showed the off
-message, press `Ctrl+Shift+Esc` (`Cmd+Shift+Esc` on macOS) or run **Open
-opencode in new tab** from the Command Palette to start a new session.
-
-### OpenCode says the model is unavailable
-
-Check that your OpenCode Go subscription is active. 
-
-### Varro shows `404 Session not found`
-
-Varro is trying to reopen a chat that is not in this assignment's OpenCode
-history, so Retry sends the same request again. Start a new chat in the Varro
-panel. Chat history lives in a Docker volume for each assignment when the
-assignment's `.devcontainer` configuration comes from the current course
-setup. If you configured this assignment with an earlier course setup, delete
-its `.devcontainer` folder and run the setup command again to add the volume.
-
-### Generative AI turns itself off after a restart
-
-This is the course default. Run `genai on` after the container starts. If you
-reconnect to the same running container, the switch keeps your choice.
-
-## Command summary (**Ubuntu terminal** on Windows, **Terminal** on macOS)
-
-```bash
-# One time
-git clone https://github.com/Marquette-University-EECE1610/setup.git ~/eece1610-setup
-
-# For each assignment
-cd ~/eece1610-setup
-./setup.sh ~/EECE1610/"Homework1"
-code ~/EECE1610/"Homework1"
-
-# Inside the container terminal
-genai status
-genai on
-genai off
-```
+This blocks Copilot suggestions and new OpenCode launches, turns off the VS Code AI features, stops the OpenCode server, and stops the course AI sessions that are still running. Other Python development tools continue to work. VS Code reloads its window automatically when the switch finishes.
