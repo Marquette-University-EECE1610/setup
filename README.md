@@ -12,14 +12,11 @@ folder in VS Code.
 You need a computer running Windows 11 with Windows Subsystem for Linux (WSL2)
 or macOS, Docker Desktop, VS Code and Git.
 
-Additionally, you need a GitHub account to use GitHub Copilot and an OpenCode
-Go subscription. See the [GitHub Copilot](https://docs.github.com/en/copilot/getting-started-with-github-copilot/getting-started-with-github-copilot-in-visual-studio-code)
-and [OpenCode Go](https://opencode.ai/docs/console/go/) pages for details.
+Additionally, you need a [GitHub account](https://github.com/signup) (Create one using your MU email address.) and an [OpenCode Go](https://opencode.ai/docs/console/go/) subscription.
 
 ## One-time setup: Windows 11 with WSL2
 
-On Windows, you work in an Ubuntu Linux terminal inside WSL2. The setup script
-runs there, and Docker Desktop shares its engine with that Ubuntu environment.
+On Windows, you will work in an Ubuntu Linux terminal inside WSL2. The setup script runs there, and Docker Desktop shares its engine with that Ubuntu environment.
 
 ### 1. Install WSL2 and Ubuntu
 
@@ -43,8 +40,7 @@ Check that WSL2 is installed and Ubuntu is running. Run this in **PowerShell**:
 wsl -l -v
 ```
 
-You should see Ubuntu with `VERSION 2` and `STATE Running`. If Ubuntu shows
-version 1, run `wsl --set-version Ubuntu 2` in PowerShell.
+You should see Ubuntu with `VERSION 2` and `STATE Running`.
 
 All remaining Windows commands in this guide run in the **Ubuntu terminal**.
 Open it from the Start menu or run `wsl` in PowerShell.
@@ -110,34 +106,6 @@ Check that VS Code is installed. Run this in the **Ubuntu terminal**:
 ```bash
 code --version
 ```
-
-If the command is not found, open VS Code and choose **File > Open Folder**.
-Choose the assignment folder in your Ubuntu home. VS Code connects to WSL and
-opens the folder. You can use **File > Open Folder** whenever this guide shows
-the `code` command.
-
-### 4. Check Git
-
-Git clones the `setup` folder and can track your assignment files. Ubuntu
-normally includes Git. Check it in the **Ubuntu terminal**:
-
-```bash
-git --version
-```
-
-If Git is missing, run `sudo apt update && sudo apt install git` in the Ubuntu
-terminal. Official Git downloads: [Git downloads](https://git-scm.com/downloads).
-
-### 5. Check Bash
-
-The setup command is a Bash script. Check Bash in the **Ubuntu terminal**:
-
-```bash
-bash --version
-```
-
-Ubuntu includes Bash. If the command is missing, run
-`sudo apt install bash`.
 
 ## One-time setup: macOS
 
